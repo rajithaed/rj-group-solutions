@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Imported website
+- Keep imported page markup and state handlers in their route files and preserve captured CSS separately; this maintains source layout fidelity.
+- Store source/preview control observations under `.site-import/observations`; unresolved external form delivery must never display a success confirmation.
