@@ -1,11 +1,12 @@
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, useEffect, useRef, useState } from "react";
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { getRequestHeader, getResponseHeader, setResponseHeader } from "@tanstack/react-start/server";
 import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/privacy-and-terms-of-service.css?raw";
+import "../styles/import-repairs.css";
 export const Route = createFileRoute("/privacy-and-terms-of-service")({
   loader: () => ({ importedPhoneProfile: importedRequestPhone() }),
-  head: ({ loaderData }) => ({ meta: [{ title: "Privacy and Terms | Jonathan Edirisinghe" }, ...(loaderData?.importedPhoneProfile ? [{ name: "viewport", content: "width=320, user-scalable=yes" }] : [])] }),
+  head: ({ loaderData }) => ({ meta: [{ title: "Privacy and Terms | R & J Group Ltd" }, { name: "description", content: "Read the privacy policy and terms of service for R & J Group Ltd." }, { property: "og:title", content: "Privacy and Terms | R & J Group Ltd" }, { property: "og:description", content: "Read the privacy policy and terms of service for R & J Group Ltd." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, ...(loaderData?.importedPhoneProfile ? [{ name: "viewport", content: "width=320, user-scalable=yes" }] : [])] }),
   staticData: { importedDocument: { html: { "data-import-profile": "desktop", "lang": "en" }, body: { "data-import-profile": "desktop", "style": { "--scrollbar-width": "15px" } as import("react").CSSProperties }, mobile: { html: { "data-import-profile": "mobile", "lang": "en" }, body: { "className": "device-mobile-optimized", "data-import-profile": "mobile", "data-site-import-popup-incomplete": "wix-container-budget" }, viewport: "width=320, user-scalable=yes" } } },
   component: Index,
 });
@@ -54,7 +55,7 @@ function DesktopPage() {
           <div className="qe3oTb ignore-focus" id="SCROLL_TO_TOP" role="region" tabIndex={-1} aria-label="top of page">
             <span className="TvbeET">top of page</span>
           </div>
-          <button className="BqYkvS has-custom-focus" id="SKIP_TO_CONTENT_BTN" tabIndex={0}>Skip to Main Content</button>
+          <button className="BqYkvS has-custom-focus" id="SKIP_TO_CONTENT_BTN" tabIndex={0} onClick={() => { document.getElementById("PAGES_CONTAINER")?.focus(); document.getElementById("PAGES_CONTAINER")?.scrollIntoView(); }}>Skip to Main Content</button>
           <div id="BACKGROUND_GROUP">
             <div id="BACKGROUND_GROUP_TRANSITION_GROUP">
               <div className="_7xVID" id="pageBackground_zzor9">
@@ -422,6 +423,27 @@ function DesktopPage() {
 
 
 function MobilePage() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    menuRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setMenuOpen(false); toggleRef.current?.focus(); }
+      if (event.key === "Tab") {
+        const links = Array.from(menuRef.current?.querySelectorAll<HTMLAnchorElement>("a") ?? []);
+        const first = links[0]; const last = links.at(-1);
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); toggleRef.current?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); toggleRef.current?.focus(); }
+        else if (document.activeElement === toggleRef.current) { event.preventDefault(); (event.shiftKey ? last : first)?.focus(); }
+      }
+    };
+    document.addEventListener("keydown", handleKey);
+    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener("keydown", handleKey); };
+  }, [menuOpen]);
   return (
     <>
       <div id="SITE_CONTAINER">
@@ -429,7 +451,7 @@ function MobilePage() {
           <div className="qe3oTb ignore-focus" id="SCROLL_TO_TOP" role="region" tabIndex={-1} aria-label="top of page">
             <span className="TvbeET">top of page</span>
           </div>
-          <button className="BqYkvS has-custom-focus" id="SKIP_TO_CONTENT_BTN" tabIndex={0}>Skip to Main Content</button>
+          <button className="BqYkvS has-custom-focus" id="SKIP_TO_CONTENT_BTN" tabIndex={0} onClick={() => { document.getElementById("PAGES_CONTAINER")?.focus(); document.getElementById("PAGES_CONTAINER")?.scrollIntoView(); }}>Skip to Main Content</button>
           <div id="BACKGROUND_GROUP">
             <div className="_7xVID" id="pageBackground_zzor9">
               <div className="QG9w8P" id="bgLayers_pageBackground_zzor9">
@@ -447,9 +469,9 @@ function MobilePage() {
                   <div className="G6vvJF">
                     <div data-mesh-id="SITE_HEADERinlineContent" className="">
                       <div data-mesh-id="SITE_HEADERinlineContent-gridContainer">
-                        <div className="qJB7LV" id="MENU_AS_CONTAINER_TOGGLE" role="button" aria-label="Open navigation menu" tabIndex={0}>
+                        <div ref={toggleRef} className={menuOpen ? "qJB7LV d0L2ow" : "qJB7LV"} id="MENU_AS_CONTAINER_TOGGLE" role="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="MENU_AS_CONTAINER" tabIndex={0} onClick={() => setMenuOpen(open => !open)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setMenuOpen(open => !open); } }}>
                           <div className="vlJDcR">
-                            <div className="pp3XSB">
+                            <div className={menuOpen ? "pp3XSB sqDofR" : "pp3XSB"}>
                               <span className="Z_qSkN bYgNSB" />
                               <span className="Z_qSkN hczDnO" />
                               <span className="Z_qSkN VmRHI1" />
@@ -493,8 +515,8 @@ function MobilePage() {
                           </div>
                         </div>
                       </div>
-                      <div className="Uym66v nQIUtw PV8CZu" id="MENU_AS_CONTAINER" role="dialog" aria-modal="true" tabIndex={-1} data-undisplayed="true">
-                        <div className="bKMmNw XiExOX" id="overlay-MENU_AS_CONTAINER" />
+                      <div ref={menuRef} className="Uym66v nQIUtw PV8CZu" id="MENU_AS_CONTAINER" role="dialog" aria-label="Navigation menu" aria-modal="true" tabIndex={-1} data-undisplayed={menuOpen ? "false" : "true"} onClick={event => { if ((event.target as HTMLElement).closest("a")) setMenuOpen(false); }}>
+                        <div className="bKMmNw XiExOX" id="overlay-MENU_AS_CONTAINER" onClick={() => { setMenuOpen(false); toggleRef.current?.focus(); }} />
                         <div className="ontAlD" id="container-MENU_AS_CONTAINER">
                           <div className="QG9w8P" id="bgLayers_MENU_AS_CONTAINER">
                             <div className="LNYVZi ayCf9D" />

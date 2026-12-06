@@ -1,0 +1,8 @@
+#MENU_AS_CONTAINER[data-undisplayed="false"] { opacity: 1; visibility: visible; }
+#MENU_AS_CONTAINER_TOGGLE { cursor: pointer; }
+#MENU_AS_CONTAINER_TOGGLE:focus-visible { outline: 2px solid var(--site-import-foreground); outline-offset: 2px; }
+#MENU_AS_CONTAINER[data-undisplayed="false"] .ontAlD { visibility: inherit; }
+#MENU_AS_CONTAINER[data-undisplayed="false"] .fgXcGP { overscroll-behavior-y: contain; }
+#MENU_AS_CONTAINER[data-undisplayed="false"] { animation: imported-menu-enter 180ms ease-out both; }
+@keyframes imported-menu-enter { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { #MENU_AS_CONTAINER[data-undisplayed="false"] { animation: none; } }
