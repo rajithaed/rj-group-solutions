@@ -1006,10 +1006,10 @@ function MobilePage() {
                                     <nav className="hImYkx" aria-label="Slides">
                                       <ol className="RLaZ7p">
                                         <li aria-current="true">
-                                          <a className="v1smN8 JPnvZO" aria-label="Slide  1" href="#comp-maa8axt32" onClick={event => { event.preventDefault(); setActiveSlide0(1); }} />
+                                          <a className="v1smN8 JPnvZO" aria-label="Slide  1" href="#comp-maa8axt32" />
                                         </li>
                                         <li>
-                                          <a className="v1smN8" aria-label="Slide 2" href="#comp-maa8axt9" onClick={event => { event.preventDefault(); setActiveSlide0(0); }} />
+                                          <a className="v1smN8" aria-label="Slide 2" href="#comp-maa8axt9" />
                                         </li>
                                       </ol>
                                     </nav>
