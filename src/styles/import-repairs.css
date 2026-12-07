@@ -1,5 +1,9 @@
 #MENU_AS_CONTAINER[data-undisplayed="false"] { opacity: 1; visibility: visible; }
 #MENU_AS_CONTAINER_TOGGLE { cursor: pointer; }
+#MENU_AS_CONTAINER_TOGGLE[aria-expanded="true"] { z-index: var(--above-all-z-index); }
+#MENU_AS_CONTAINER { --menu-height: 100dvh; --import-menu-font: normal normal normal 22px/56px questrial, sans-serif; }
+#MENU_AS_CONTAINER_EXPANDABLE_MENU .G7GdaI { font: var(--import-menu-font); }
+#container-MENU_AS_CONTAINER { background: var(--site-import-background); }
 #MENU_AS_CONTAINER_TOGGLE:focus-visible { outline: 2px solid var(--site-import-foreground); outline-offset: 2px; }
 #MENU_AS_CONTAINER[data-undisplayed="false"] .ontAlD { visibility: inherit; }
 #MENU_AS_CONTAINER[data-undisplayed="false"] .fgXcGP { overscroll-behavior-y: contain; }
