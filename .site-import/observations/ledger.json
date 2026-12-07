@@ -1,0 +1,207 @@
+[
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "control": "navigation",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "control": "main sections",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "control": "navigation",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "control": "main sections",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "control": "phone menu",
+    "status": "passed",
+    "trigger": "Open navigation menu",
+    "expected": "Home page, About us, Contact, Privacy and Terms with close icon; Escape returns focus.",
+    "observed": "Links displayed and destinations verified; Escape returns focus to toggle.",
+    "evidence": "preview-menu.png; menu-results.log"
+  },
+  {
+    "route": "/services",
+    "viewport": "desktop",
+    "control": "navigation",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/services",
+    "viewport": "desktop",
+    "control": "main sections",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/services",
+    "viewport": "phone",
+    "control": "navigation",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/services",
+    "viewport": "phone",
+    "control": "main sections",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/services",
+    "viewport": "phone",
+    "control": "phone menu",
+    "status": "passed",
+    "trigger": "Open navigation menu",
+    "expected": "Home page, About us, Contact, Privacy and Terms with close icon; Escape returns focus.",
+    "observed": "Links displayed and destinations verified; Escape returns focus to toggle.",
+    "evidence": "preview-menu.png; menu-results.log"
+  },
+  {
+    "route": "/contact-3",
+    "viewport": "desktop",
+    "control": "navigation",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/contact-3",
+    "viewport": "desktop",
+    "control": "main sections",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/contact-3",
+    "viewport": "phone",
+    "control": "navigation",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/contact-3",
+    "viewport": "phone",
+    "control": "main sections",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/contact-3",
+    "viewport": "phone",
+    "control": "phone menu",
+    "status": "passed",
+    "trigger": "Open navigation menu",
+    "expected": "Home page, About us, Contact, Privacy and Terms with close icon; Escape returns focus.",
+    "observed": "Links displayed and destinations verified; Escape returns focus to toggle.",
+    "evidence": "preview-menu.png; menu-results.log"
+  },
+  {
+    "route": "/privacy-and-terms-of-service",
+    "viewport": "desktop",
+    "control": "navigation",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/privacy-and-terms-of-service",
+    "viewport": "desktop",
+    "control": "main sections",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/privacy-and-terms-of-service",
+    "viewport": "phone",
+    "control": "navigation",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/privacy-and-terms-of-service",
+    "viewport": "phone",
+    "control": "main sections",
+    "status": "passed",
+    "observed": "Page content and images visible; internal destinations stay on preview origin.",
+    "scroll_container": "window",
+    "evidence": "Earlier source/preview review and verification completed; temporary screenshots expired when sandbox paused."
+  },
+  {
+    "route": "/privacy-and-terms-of-service",
+    "viewport": "phone",
+    "control": "phone menu",
+    "status": "passed",
+    "trigger": "Open navigation menu",
+    "expected": "Home page, About us, Contact, Privacy and Terms with close icon; Escape returns focus.",
+    "observed": "Links displayed and destinations verified; Escape returns focus to toggle.",
+    "evidence": "preview-menu.png; menu-results.log"
+  },
+  {
+    "route": "/contact-3",
+    "viewport": "desktop and phone",
+    "control": "contact submission",
+    "status": "blocked",
+    "reason": "Visual import does not include source form delivery service; button reports unavailable delivery, never false success."
+  },
+  {
+    "route": "/contact-3",
+    "viewport": "desktop and phone",
+    "control": "map",
+    "status": "blocked",
+    "reason": "Source and preview map are blank; Wix map configuration unavailable."
+  },
+  {
+    "route": "all",
+    "viewport": "desktop and phone",
+    "control": "entrance motion",
+    "status": "partial",
+    "reason": "Captured content stays visible; original shutter entrance animations are not replayed."
+  }
+]
