@@ -2,7 +2,7 @@
 
 The R & J Group website uses TanStack Start, React, and Vite. GitHub is the source repository.
 
-Homepage photograph by [Compagnons on Unsplash](https://unsplash.com/photos/Im_cQ6hQo10), used under the [Unsplash License](https://unsplash.com/license).
+The homepage hero image was created with OpenAI ImageGen.
 
 ## Development
 
