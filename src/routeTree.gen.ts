@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as Contact3RouteImport } from './routes/contact-3'
 import { Route as PrivacyAndTermsOfServiceRouteImport } from './routes/privacy-and-terms-of-service'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ServicesSlugRouteImport } from './routes/services_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,18 +36,25 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services_/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact-3': typeof Contact3Route
   '/privacy-and-terms-of-service': typeof PrivacyAndTermsOfServiceRoute
   '/services': typeof ServicesRoute
+  '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact-3': typeof Contact3Route
   '/privacy-and-terms-of-service': typeof PrivacyAndTermsOfServiceRoute
   '/services': typeof ServicesRoute
+  '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -54,18 +62,30 @@ export interface FileRoutesById {
   '/contact-3': typeof Contact3Route
   '/privacy-and-terms-of-service': typeof PrivacyAndTermsOfServiceRoute
   '/services': typeof ServicesRoute
+  '/services_/$slug': typeof ServicesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contact-3' | '/privacy-and-terms-of-service' | '/services'
+  fullPaths:
+    | '/'
+    | '/contact-3'
+    | '/privacy-and-terms-of-service'
+    | '/services'
+    | '/services/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact-3' | '/privacy-and-terms-of-service' | '/services'
+  to:
+    | '/'
+    | '/contact-3'
+    | '/privacy-and-terms-of-service'
+    | '/services'
+    | '/services/$slug'
   id:
     | '__root__'
     | '/'
     | '/contact-3'
     | '/privacy-and-terms-of-service'
     | '/services'
+    | '/services_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -73,6 +93,7 @@ export interface RootRouteChildren {
   Contact3Route: typeof Contact3Route
   PrivacyAndTermsOfServiceRoute: typeof PrivacyAndTermsOfServiceRoute
   ServicesRoute: typeof ServicesRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -105,6 +126,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services_/$slug': {
+      id: '/services_/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -113,6 +141,7 @@ const rootRouteChildren: RootRouteChildren = {
   Contact3Route: Contact3Route,
   PrivacyAndTermsOfServiceRoute: PrivacyAndTermsOfServiceRoute,
   ServicesRoute: ServicesRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

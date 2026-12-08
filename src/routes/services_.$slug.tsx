@@ -4,7 +4,7 @@ import { CallToAction, Eyebrow } from "@/components/site-sections";
 import { ServiceIcon } from "@/components/service-icon";
 import { getServiceOffering, serviceOfferings, type ServiceSlug } from "@/lib/service-offerings";
 
-export const Route = createFileRoute("/services/$slug")({
+export const Route = createFileRoute("/services_/$slug")({
   beforeLoad: ({ params }) => {
     if (!getServiceOffering(params.slug)) throw notFound();
   },
