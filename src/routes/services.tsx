@@ -40,7 +40,7 @@ function ServicesPage() {
           <h1 className="display-page mt-8 max-w-6xl">Four core services.<br /><span className="text-primary">One engineering partner.</span></h1>
           <div className="mt-10 grid gap-8 lg:grid-cols-2 lg:items-end">
             <p className="max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">From the first strategic question to a launched product and the team behind it, we connect the expertise needed to make technology useful.</p>
-            <Link to="/contact-3" className="inline-flex items-center gap-2 text-sm font-bold text-foreground lg:justify-self-end">Discuss your challenge <ArrowRight className="size-4 text-primary" aria-hidden="true" /></Link>
+            <Link to="/contact-3" reloadDocument className="inline-flex items-center gap-2 text-sm font-bold text-foreground lg:justify-self-end">Discuss your challenge <ArrowRight className="size-4 text-primary" aria-hidden="true" /></Link>
           </div>
         </div>
       </section>

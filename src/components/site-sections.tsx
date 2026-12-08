@@ -51,7 +51,7 @@ export function CallToAction({ title = "Ready to build what’s next?", text = "
             <h2 className="mt-5 max-w-4xl font-display text-4xl leading-[1.02] font-semibold tracking-[-0.055em] sm:text-6xl lg:text-7xl">{title}</h2>
             <p className="mt-6 max-w-xl text-base leading-relaxed opacity-75 sm:text-lg">{text}</p>
           </div>
-          <Link to="/contact-3" className="inline-flex min-h-14 shrink-0 items-center justify-center gap-3 rounded-full bg-background px-7 py-4 text-sm font-bold text-foreground transition-transform duration-300 hover:scale-105">
+          <Link to="/contact-3" reloadDocument className="inline-flex min-h-14 shrink-0 items-center justify-center gap-3 rounded-full bg-background px-7 py-4 text-sm font-bold text-foreground transition-transform duration-300 hover:scale-105">
             Start a conversation
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>

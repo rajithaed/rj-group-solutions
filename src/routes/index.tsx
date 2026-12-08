@@ -76,7 +76,7 @@ function HomePage() {
               <Link to="/services" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-foreground transition-transform duration-300 hover:scale-105">
                 Explore our expertise <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-              <Link to="/contact-3" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-border bg-card/50 px-7 py-4 text-sm font-bold text-foreground backdrop-blur-sm transition-colors hover:border-primary/60">
+              <Link to="/contact-3" reloadDocument className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-border bg-card/50 px-7 py-4 text-sm font-bold text-foreground backdrop-blur-sm transition-colors hover:border-primary/60">
                 Start a project <ArrowUpRight className="size-4 text-primary" aria-hidden="true" />
               </Link>
             </div>

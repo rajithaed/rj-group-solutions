@@ -93,14 +93,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
             {navigation.map((item) => {
               const active = pathname === item.to || (item.to === "/services" && pathname.startsWith("/services/"));
               return (
-                <Link key={item.to} to={item.to} aria-current={active ? "page" : undefined} className={`nav-link relative py-2 text-sm font-medium transition-colors ${active ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+                <Link key={item.to} to={item.to} reloadDocument={item.to === "/contact-3"} aria-current={active ? "page" : undefined} className={`nav-link relative py-2 text-sm font-medium transition-colors ${active ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
                   {item.label}
                 </Link>
               );
             })}
           </nav>
           <div className="hidden md:block">
-            <Link to="/contact-3" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition-transform duration-300 hover:scale-105">
+            <Link to="/contact-3" reloadDocument className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition-transform duration-300 hover:scale-105">
               Start a project <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
@@ -115,7 +115,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <div className="site-container flex min-h-full flex-col gap-10 pt-5 pb-8">
             <nav className="border-t border-border" aria-label="Mobile navigation">
               {navigation.map((item, index) => (
-                <Link key={item.to} to={item.to} onClick={() => setMenuOpen(false)} className="flex items-center justify-between border-b border-border py-4 font-display text-3xl font-semibold tracking-[-0.05em] text-foreground sm:py-6 sm:text-4xl">
+                <Link key={item.to} to={item.to} reloadDocument={item.to === "/contact-3"} onClick={() => setMenuOpen(false)} className="flex items-center justify-between border-b border-border py-4 font-display text-3xl font-semibold tracking-[-0.05em] text-foreground sm:py-6 sm:text-4xl">
                   <span>{item.label}</span>
                   <span className="font-mono text-xs text-primary">0{index + 1}</span>
                 </Link>
@@ -137,7 +137,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <div>
               <Brand />
               <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">We build AI and data products, engineer secure cloud platforms, and bring senior talent into your team.</p>
-              <Link to="/contact-3" className="mt-8 inline-flex items-center gap-3 font-display text-2xl font-semibold tracking-[-0.04em] text-foreground hover:text-primary">Let’s talk <ArrowRight className="size-5 text-primary" aria-hidden="true" /></Link>
+              <Link to="/contact-3" reloadDocument className="mt-8 inline-flex items-center gap-3 font-display text-2xl font-semibold tracking-[-0.04em] text-foreground hover:text-primary">Let’s talk <ArrowRight className="size-5 text-primary" aria-hidden="true" /></Link>
             </div>
             <div>
               <h2 className="text-xs font-bold tracking-[0.2em] text-muted-foreground uppercase">Expertise</h2>

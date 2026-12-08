@@ -80,7 +80,7 @@ function ServiceDetailPage() {
           <div data-reveal><Eyebrow dark>Our approach</Eyebrow></div>
           <div data-reveal>
             <h2 className="font-display text-3xl leading-[1.15] font-semibold tracking-[-0.045em] sm:text-5xl">{service.statement}</h2>
-            <Link to="/contact-3" className="mt-10 inline-flex items-center gap-2 border-b border-paper-foreground/30 pb-2 text-sm font-bold">Discuss your project <ArrowRight className="size-4" /></Link>
+            <Link to="/contact-3" reloadDocument className="mt-10 inline-flex items-center gap-2 border-b border-paper-foreground/30 pb-2 text-sm font-bold">Discuss your project <ArrowRight className="size-4" /></Link>
           </div>
         </div>
       </section>
