@@ -12,14 +12,21 @@ const navigation = [
 
 function Brand() {
   return (
-    <Link to="/" className="group inline-flex items-center gap-3" aria-label="R and J Group home">
-      <span className="relative flex size-10 items-center justify-center overflow-hidden rounded-xl bg-primary font-display text-sm font-bold tracking-[-0.08em] text-primary-foreground">
-        R&J
-        <span className="absolute right-0 bottom-0 size-2 bg-accent" aria-hidden="true" />
+    <Link to="/" className="inline-flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label="R and J Group home">
+      <span
+        aria-hidden="true"
+        className="relative grid size-10 shrink-0 place-items-center rounded-[11px_11px_3px_11px] border border-primary/45 bg-primary/10 font-display text-[17px] leading-none font-semibold tracking-[-0.09em] text-primary sm:size-11"
+      >
+        <span className="pr-[0.09em]">RJ</span>
+        <span className="absolute right-1.5 bottom-1.5 h-0.5 w-2 rounded-full bg-primary" />
       </span>
-      <span className="leading-none">
-        <span className="block font-display text-base font-bold tracking-[-0.03em] text-foreground">R & J GROUP</span>
-        <span className="mt-1 block text-[9px] font-semibold tracking-[0.24em] text-muted-foreground uppercase">Technology, made useful</span>
+      <span className="whitespace-nowrap">
+        <span className="block font-display text-[19px] leading-none font-semibold tracking-[-0.055em] text-foreground sm:text-[22px]">
+          R <span className="text-primary">&amp;</span> J Group
+        </span>
+        <span className="mt-1 block font-sans text-[10px] leading-tight font-semibold tracking-[0.025em] text-muted-foreground">
+          Technology, made useful
+        </span>
       </span>
     </Link>
   );
@@ -126,7 +133,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <div className="grid gap-12 lg:grid-cols-[1.35fr_0.65fr_0.65fr]">
             <div>
               <Brand />
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">Strategy, software, cloud, data and AI—brought together to create technology that moves your business forward.</p>
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">We build AI and data products, engineer secure cloud platforms, and bring senior talent into your team.</p>
               <Link to="/contact-3" className="mt-8 inline-flex items-center gap-3 font-display text-2xl font-semibold tracking-[-0.04em] text-foreground hover:text-primary">Let’s talk <ArrowRight className="size-5 text-primary" aria-hidden="true" /></Link>
             </div>
             <div>

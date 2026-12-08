@@ -1,15 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronDown, Layers3, UsersRound, Waypoints } from "lucide-react";
 import { CallToAction, Eyebrow, ServiceCard } from "@/components/site-sections";
-import { serviceOfferings } from "@/lib/service-offerings";
+import { coreServicesDescription, serviceOfferings } from "@/lib/service-offerings";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       { title: "Technology Services: AI, Cloud, Data & Software | R & J Group" },
-      { name: "description", content: "Explore IT consultancy, product development, cloud, data, artificial intelligence and staff augmentation services from R & J Group." },
+      { name: "description", content: coreServicesDescription },
       { property: "og:title", content: "Technology Services | R & J Group" },
-      { property: "og:description", content: "Six connected capabilities to take your business from technology ambition to working solution." },
+      { property: "og:description", content: coreServicesDescription },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -37,7 +37,7 @@ function ServicesPage() {
         <div className="hero-grid absolute inset-0" aria-hidden="true" />
         <div className="site-container relative py-20 sm:py-28 lg:py-32">
           <Eyebrow>What we do</Eyebrow>
-          <h1 className="display-page mt-8 max-w-6xl">One partner.<br /><span className="text-primary">Six ways</span> to move forward.</h1>
+          <h1 className="display-page mt-8 max-w-6xl">Four core services.<br /><span className="text-primary">One engineering partner.</span></h1>
           <div className="mt-10 grid gap-8 lg:grid-cols-2 lg:items-end">
             <p className="max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">From the first strategic question to a launched product and the team behind it, we connect the expertise needed to make technology useful.</p>
             <Link to="/contact-3" className="inline-flex items-center gap-2 text-sm font-bold text-foreground lg:justify-self-end">Discuss your challenge <ArrowRight className="size-4 text-primary" aria-hidden="true" /></Link>
@@ -46,8 +46,8 @@ function ServicesPage() {
       </section>
 
       <section className="site-container py-20 sm:py-28">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {serviceOfferings.map((service, index) => <ServiceCard key={service.slug} service={service} index={index} featured={index === 1 || index === 4} />)}
+        <div className="grid gap-4 md:grid-cols-2">
+          {serviceOfferings.map((service, index) => <ServiceCard key={service.slug} service={service} index={index} />)}
         </div>
       </section>
 

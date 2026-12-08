@@ -13,6 +13,7 @@ import { ArrowLeft } from "lucide-react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteShell } from "@/components/site-shell";
+import { coreServicesDescription } from "@/lib/service-offerings";
 
 function NotFoundComponent() {
   return (
@@ -53,10 +54,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "R & J Group | Technology, made useful" },
-      { name: "description", content: "IT consultancy, product development, cloud, data, AI and staff augmentation from UK-based R & J Group." },
+      { name: "description", content: coreServicesDescription },
       { name: "author", content: "R & J Group Ltd" },
       { property: "og:title", content: "R & J Group | Technology, made useful" },
-      { property: "og:description", content: "Strategy, software, cloud, data and AI—brought together to move your business forward." },
+      { property: "og:description", content: coreServicesDescription },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

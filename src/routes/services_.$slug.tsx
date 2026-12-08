@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, ChevronRight } from "lucide-react";
 import { CallToAction, Eyebrow } from "@/components/site-sections";
 import { ServiceIcon } from "@/components/service-icon";
@@ -6,6 +6,12 @@ import { getServiceOffering, serviceOfferings, type ServiceSlug } from "@/lib/se
 
 export const Route = createFileRoute("/services_/$slug")({
   beforeLoad: ({ params }) => {
+    if (params.slug === "data") {
+      throw redirect({ to: "/services/$slug", params: { slug: "ai" }, statusCode: 301 });
+    }
+    if (params.slug === "it-consultancy") {
+      throw redirect({ to: "/services", statusCode: 301 });
+    }
     if (!getServiceOffering(params.slug)) throw notFound();
   },
   head: ({ params }) => {
@@ -74,7 +80,7 @@ function ServiceDetailPage() {
           <div data-reveal><Eyebrow dark>Our approach</Eyebrow></div>
           <div data-reveal>
             <h2 className="font-display text-3xl leading-[1.15] font-semibold tracking-[-0.045em] sm:text-5xl">{service.statement}</h2>
-            <Link to="/contact-3" className="mt-10 inline-flex items-center gap-2 border-b border-paper-foreground/30 pb-2 text-sm font-bold">Discuss your {service.name.toLowerCase()} challenge <ArrowRight className="size-4" /></Link>
+            <Link to="/contact-3" className="mt-10 inline-flex items-center gap-2 border-b border-paper-foreground/30 pb-2 text-sm font-bold">Discuss your project <ArrowRight className="size-4" /></Link>
           </div>
         </div>
       </section>
@@ -122,7 +128,7 @@ function ServiceDetailPage() {
 
       <section className="site-container py-16" data-reveal>
         <Link to="/services/$slug" params={{ slug: nextService.slug }} className="group flex flex-col gap-5 rounded-3xl border border-border p-7 transition-colors hover:border-primary/50 sm:flex-row sm:items-center sm:justify-between sm:p-10">
-          <div><p className="text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase">Next capability</p><h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.04em]">{nextService.name}</h2></div>
+          <div><p className="text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase">Next service</p><h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.04em]">{nextService.name}</h2></div>
           <span className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:translate-x-1"><ArrowRight className="size-5" /></span>
         </Link>
       </section>

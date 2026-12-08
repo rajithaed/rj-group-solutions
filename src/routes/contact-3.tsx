@@ -4,13 +4,13 @@ import { ArrowUpRight, Check, Mail, MapPin, Phone, Send } from "lucide-react";
 import { Eyebrow } from "@/components/site-sections";
 import { company } from "@/lib/company";
 import { buildEnquiryUrl } from "@/lib/enquiry";
-import { serviceOfferings } from "@/lib/service-offerings";
+import { coreServicesDescription, serviceOfferings } from "@/lib/service-offerings";
 
 export const Route = createFileRoute("/contact-3")({
   head: () => ({
     meta: [
       { title: "Start a Technology Project | Contact R & J Group" },
-      { name: "description", content: "Contact R & J Group about IT consultancy, product development, cloud, data, AI or staff augmentation. Call or prepare an email enquiry." },
+      { name: "description", content: coreServicesDescription },
       { property: "og:title", content: "Contact R & J Group | Let’s Build What’s Next" },
       { property: "og:description", content: "Bring us the challenge. We’ll help you find a practical way forward." },
       { property: "og:type", content: "website" },
@@ -94,7 +94,7 @@ function ContactPage() {
               </div>
               <label className="block text-sm font-semibold">Company <span className="font-normal text-muted-foreground">(optional)</span><input className="field mt-2" type="text" name="company" autoComplete="organization" placeholder="Your organisation" maxLength={150} /></label>
               <label className="block text-sm font-semibold">What are you interested in?
-                <select className="field mt-2" name="service" defaultValue="Product development" required>
+                <select className="field mt-2" name="service" defaultValue="General enquiry" required>
                   <option>General enquiry</option>
                   {serviceOfferings.map((service) => <option key={service.slug}>{service.name}</option>)}
                 </select>

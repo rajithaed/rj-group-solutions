@@ -15,6 +15,6 @@ describe("App routing", () => {
   });
 
   it.each(serviceOfferings.map((service) => `/services/${service.slug}`))("matches service detail page %s", (path) => {
-    expect(match(path)).toBe("/services/$slug");
+    expect(match(path)).toBe("/services_/$slug");
   });
 });

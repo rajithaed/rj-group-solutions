@@ -14,12 +14,12 @@ export function Eyebrow({ children, dark = false }: { children: ReactNode; dark?
   );
 }
 
-export function ServiceCard({ service, index, featured = false }: { service: ServiceOffering; index: number; featured?: boolean }) {
+export function ServiceCard({ service, index }: { service: ServiceOffering; index: number }) {
   return (
     <Link
       to="/services/$slug"
       params={{ slug: service.slug }}
-      className={`service-card group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card p-6 transition duration-500 hover:-translate-y-1 hover:border-primary/60 sm:p-8 ${featured ? "md:col-span-2" : ""}`}
+      className="service-card group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card p-6 transition duration-500 hover:-translate-y-1 hover:border-primary/60 sm:p-8"
       data-reveal
     >
       <div className="flex items-start justify-between gap-6">

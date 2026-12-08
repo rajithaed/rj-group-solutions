@@ -3,15 +3,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Lightbulb, Rocket, Workflow } from "lucide-react";
 import { TechVisual } from "@/components/tech-visual";
 import { CallToAction, Eyebrow, ServiceCard } from "@/components/site-sections";
-import { serviceOfferings } from "@/lib/service-offerings";
+import { coreServicesDescription, serviceOfferings } from "@/lib/service-offerings";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "AI, Cloud & Digital Product Development | R & J Group" },
-      { name: "description", content: "R & J Group turns ambitious ideas into useful technology through IT consultancy, product development, cloud, data, AI and specialist teams." },
+      { name: "description", content: coreServicesDescription },
       { property: "og:title", content: "AI, Cloud & Digital Product Development | R & J Group" },
-      { property: "og:description", content: "We build intelligence into your business. Strategy, software, cloud, data and AI from one UK technology partner." },
+      { property: "og:description", content: coreServicesDescription },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -70,7 +70,7 @@ function HomePage() {
               UK-based technology partner
             </div>
             <h1 className="display-hero mt-8 max-w-5xl">We build <span className="text-primary">intelligence</span> into your business.</h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">Strategy, software, cloud, data and AI—one team from first idea to lasting impact.</p>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">AI, Data and Cloud. Built around your business.</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link to="/services" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-foreground transition-transform duration-300 hover:scale-105">
                 Explore our expertise <ArrowRight className="size-4" aria-hidden="true" />
@@ -115,12 +115,12 @@ function HomePage() {
         <div className="grid gap-8 lg:grid-cols-2 lg:items-end" data-reveal>
           <div>
             <Eyebrow>Connected expertise</Eyebrow>
-            <h2 className="mt-6 font-display text-4xl leading-[1.02] font-semibold tracking-[-0.055em] sm:text-6xl">Six capabilities.<br /><span className="text-muted-foreground">One technology partner.</span></h2>
+            <h2 className="mt-6 font-display text-4xl leading-[1.02] font-semibold tracking-[-0.055em] sm:text-6xl">Four core services.<br /><span className="text-muted-foreground">One technology partner.</span></h2>
           </div>
           <p className="max-w-lg text-lg leading-relaxed text-muted-foreground lg:justify-self-end">Start with one challenge or bring us the whole transformation. Our services connect to create lasting value.</p>
         </div>
-        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {serviceOfferings.map((service, index) => <ServiceCard key={service.slug} service={service} index={index} featured={index === 1 || index === 4} />)}
+        <div className="mt-14 grid gap-4 md:grid-cols-2">
+          {serviceOfferings.map((service, index) => <ServiceCard key={service.slug} service={service} index={index} />)}
         </div>
       </section>
 
@@ -131,7 +131,7 @@ function HomePage() {
               <Eyebrow>AI with a purpose</Eyebrow>
               <h2 className="mt-6 font-display text-4xl leading-[1.03] font-semibold tracking-[-0.055em] sm:text-6xl">Beyond the hype.<br /><span className="text-primary">Into the work.</span></h2>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">Explore how practical AI can create value across your business.</p>
-              <Link to="/services/$slug" params={{ slug: "ai" }} className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-foreground hover:text-primary">Explore AI services <ArrowRight className="size-4" aria-hidden="true" /></Link>
+              <Link to="/services/$slug" params={{ slug: "ai" }} className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-foreground hover:text-primary">Explore AI and data engineering <ArrowRight className="size-4" aria-hidden="true" /></Link>
             </div>
             <div data-reveal>
               <div className="flex flex-wrap gap-2" role="tablist" aria-label="AI opportunities">
