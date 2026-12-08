@@ -1,24 +1,20 @@
 # RJ Group Solutions
 
-Imported website: https://www.rjgroupltd.co.uk/
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/00bd1ee4-f410-459e-9f42-e90f5a61aaa0).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+The R & J Group website uses TanStack Start, React, and Vite. GitHub is the source repository.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Use Node.js 22.12 or newer.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm ci
 npm run dev
+npm test
+npm run build
 ```
+
+## Production
+
+GitHub Actions tests the site and builds prerendered pages, then publishes only dist/client to GitHub Pages. In the repository's Pages settings, select GitHub Actions as the publishing source.
+
+Wix manages DNS for rjgroupltd.co.uk. Set www.rjgroupltd.co.uk as the custom domain in GitHub Pages and point Wix's www CNAME record to rajithaed.github.io. Preserve existing mail records.

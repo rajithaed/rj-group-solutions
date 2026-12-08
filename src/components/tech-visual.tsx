@@ -1,7 +1,7 @@
 export function TechVisual() {
   return (
     <img
-      src="/images/ai-product-engineering.jpg"
+      src={`${import.meta.env.BASE_URL}images/ai-product-engineering.jpg`}
       alt="Engineers reviewing AI model performance and a data flow diagram"
       className="hero-visual"
       width={1122}
