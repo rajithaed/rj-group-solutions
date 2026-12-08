@@ -64,15 +64,15 @@ function HomePage() {
       <section className="relative overflow-hidden">
         <div className="hero-grid absolute inset-0" aria-hidden="true" />
         <div className="hero-glow absolute top-0 right-0 size-[60vw]" aria-hidden="true" />
-        <div className="site-container relative grid min-h-[calc(100svh-5rem)] items-center gap-12 py-14 lg:grid-cols-[1.08fr_0.92fr] lg:py-10">
+        <div className="site-container relative grid items-center gap-7 py-8 sm:gap-12 sm:py-14 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1.08fr_0.92fr] lg:py-10">
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-2 text-xs font-semibold text-muted-foreground backdrop-blur-md">
               <span className="size-2 rounded-full bg-primary shadow-[0_0_16px_var(--primary)]" aria-hidden="true" />
               UK-based technology partner
             </div>
-            <h1 className="display-hero mt-8 max-w-5xl">We build <span className="text-primary">intelligence</span> into your business.</h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">AI, Data and Cloud. Built around your business.</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <h1 className="display-hero mt-5 max-w-5xl sm:mt-8">We build <span className="text-primary">intelligence</span> into your business.</h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:mt-8 sm:text-xl">AI, Data and Cloud. Built around your business.</p>
+            <div className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row">
               <Link to="/services" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-foreground transition-transform duration-300 hover:scale-105">
                 Explore our expertise <ArrowRight className="size-4" aria-hidden="true" />
               </Link>

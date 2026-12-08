@@ -296,8 +296,26 @@
 }
 
 @media (max-width: 767px) {
+  .site-container {
+    padding-inline: 1rem;
+  }
+
+  .display-hero {
+    font-size: clamp(2.5rem, 9.7vw, 3.5rem);
+    line-height: 0.98;
+  }
+
+  .display-page {
+    font-size: clamp(2.35rem, 8vw, 3.4rem);
+    line-height: 1;
+  }
+
   .hero-visual {
     width: min(100%, 440px);
+  }
+
+  .field {
+    font-size: 1rem;
   }
 }
 

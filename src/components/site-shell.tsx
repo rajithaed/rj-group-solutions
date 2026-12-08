@@ -45,6 +45,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setMenuOpen(false);
+    };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     menuRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
@@ -70,9 +74,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
       }
     };
     document.addEventListener("keydown", handleKey);
+    desktop.addEventListener("change", closeOnDesktop);
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKey);
+      desktop.removeEventListener("change", closeOnDesktop);
     };
   }, [menuOpen]);
 
@@ -81,7 +87,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <a href="#main-content" className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition-transform focus:translate-y-0">Skip to content</a>
       <div className="scroll-progress" aria-hidden="true" />
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/85 backdrop-blur-xl">
-        <div className="site-container flex h-20 items-center justify-between gap-6">
+        <div className="site-container flex h-16 items-center justify-between gap-3 md:h-20 md:gap-6">
           <Brand />
           <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
             {navigation.map((item) => {
@@ -98,18 +104,18 @@ export function SiteShell({ children }: { children: ReactNode }) {
               Start a project <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
-          <button ref={toggleRef} type="button" className="flex size-11 items-center justify-center rounded-full border border-border text-foreground md:hidden" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)}>
+          <button ref={toggleRef} type="button" className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border text-foreground md:hidden" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls={menuOpen ? "mobile-navigation" : undefined} onClick={() => setMenuOpen((open) => !open)}>
             {menuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
         </div>
       </header>
 
       {menuOpen && (
-        <div ref={menuRef} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation menu" className="fixed inset-0 z-40 bg-background pt-24 md:hidden">
-          <div className="site-container flex h-full flex-col pb-8">
+        <div ref={menuRef} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation menu" className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto overscroll-contain bg-background md:hidden">
+          <div className="site-container flex min-h-full flex-col gap-10 pt-5 pb-8">
             <nav className="border-t border-border" aria-label="Mobile navigation">
               {navigation.map((item, index) => (
-                <Link key={item.to} to={item.to} className="flex items-center justify-between border-b border-border py-6 font-display text-4xl font-semibold tracking-[-0.05em] text-foreground">
+                <Link key={item.to} to={item.to} onClick={() => setMenuOpen(false)} className="flex items-center justify-between border-b border-border py-4 font-display text-3xl font-semibold tracking-[-0.05em] text-foreground sm:py-6 sm:text-4xl">
                   <span>{item.label}</span>
                   <span className="font-mono text-xs text-primary">0{index + 1}</span>
                 </Link>
@@ -123,7 +129,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      <main id="main-content" tabIndex={-1} className="pt-20">{children}</main>
+      <main id="main-content" tabIndex={-1} className="pt-16 md:pt-20">{children}</main>
 
       <footer className="border-t border-border bg-background">
         <div className="site-container py-14 sm:py-20">
