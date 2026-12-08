@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { Eyebrow } from "@/components/site-sections";
 import { company } from "@/lib/company";
@@ -17,6 +17,8 @@ export const Route = createFileRoute("/contact-3")({
   }),
   component: ContactPage,
 });
+
+const enquiryAction = "https://formspree.io/f/mgayvjgd";
 
 function ContactPage() {
   return (
@@ -43,7 +45,7 @@ function ContactPage() {
               <a href={company.whatsapp} className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary"><MessageCircle className="size-5" /></span>
                 <span className="text-sm font-semibold">Message us on WhatsApp</span>
-                <ArrowUpRight className="ml-auto size-4 shrink-0 text-primary" />
+              <ArrowUpRight className="ml-auto size-4 shrink-0 text-primary" />
               </a>
               <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary"><MapPin className="size-5" /></span>
@@ -56,8 +58,42 @@ function ContactPage() {
             <div className="flex items-start justify-between gap-6">
               <div><p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">Project enquiry</p><h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.04em]">What can we help you build?</h2></div>
             </div>
-            <p className="mt-6 leading-relaxed text-muted-foreground">Tell us what you want to deliver, what is getting in the way, and when you would like to get started.</p>
-            <a href={company.whatsapp} className="mt-8 inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full bg-primary px-6 py-4 text-sm font-bold text-primary-foreground sm:w-auto">Start a chat on WhatsApp <ArrowUpRight className="size-4" aria-hidden="true" /></a>
+            <form action={enquiryAction} method="post" className="mt-8 space-y-5">
+              <input type="hidden" name="_subject" value="Website project enquiry" />
+              <input type="text" name="_gotcha" hidden tabIndex={-1} autoComplete="off" />
+              <div className="grid gap-5 sm:grid-cols-2">
+                <label className="block text-sm font-semibold">
+                  Name
+                  <input className="field mt-2" name="name" autoComplete="name" required maxLength={100} />
+                </label>
+                <label className="block text-sm font-semibold">
+                  Email
+                  <input className="field mt-2" type="email" name="email" autoComplete="email" required maxLength={254} />
+                </label>
+              </div>
+              <label className="block text-sm font-semibold">
+                Company <span className="font-normal text-muted-foreground">(optional)</span>
+                <input className="field mt-2" name="company" autoComplete="organization" maxLength={150} />
+              </label>
+              <label className="block text-sm font-semibold">
+                What are you interested in?
+                <select className="field mt-2" name="service" defaultValue="General enquiry">
+                  <option>General enquiry</option>
+                  {serviceOfferings.map((service) => <option key={service.slug}>{service.name}</option>)}
+                </select>
+              </label>
+              <label className="block text-sm font-semibold">
+                Tell us about your project
+                <textarea className="field mt-2 min-h-36 resize-y" name="message" required minLength={10} maxLength={3000} />
+              </label>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Formspree processes this form. You may be asked to complete a spam check.{" "}
+                <Link to="/privacy-and-terms-of-service" className="underline">Privacy policy</Link>
+              </p>
+              <button type="submit" className="inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full bg-primary px-6 py-4 text-sm font-bold text-primary-foreground">
+                Send enquiry <ArrowUpRight className="size-4" aria-hidden="true" />
+              </button>
+            </form>
           </div>
         </div>
       </section>

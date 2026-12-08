@@ -32,6 +32,7 @@ async function hardenPage(path) {
     hashes.add(`'sha256-${digest}'`);
   }
 
+  const hasEnquiryForm = /<form\b[^>]*\saction="https:\/\/formspree\.io\/f\/[a-z0-9]{6,32}"/i.test(html);
   const policy = [
     "default-src 'none'",
     `script-src 'self' ${[...hashes].join(" ")}`.trimEnd(),
@@ -40,11 +41,11 @@ async function hardenPage(path) {
     "img-src 'self' data:",
     "connect-src 'self'",
     "base-uri 'none'",
-    "form-action 'none'",
+    hasEnquiryForm ? "form-action https://formspree.io" : "form-action 'none'",
   ].join("; ");
   const securityMeta =
     `<meta http-equiv="Content-Security-Policy" content="${policy}">` +
-    '<meta name="referrer" content="no-referrer">';
+    `<meta name="referrer" content="${hasEnquiryForm ? "strict-origin-when-cross-origin" : "no-referrer"}">`;
   await writeFile(path, html.replace(head, (prefix) => prefix + securityMeta));
 }
 
