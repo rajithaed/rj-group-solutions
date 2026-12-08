@@ -35,11 +35,12 @@ async function hardenPage(path) {
   const hasEnquiryForm = /<form\b[^>]*\saction="https:\/\/formspree\.io\/f\/[a-z0-9]{6,32}"/i.test(html);
   const policy = [
     "default-src 'none'",
-    `script-src 'self' ${[...hashes].join(" ")}`.trimEnd(),
+    `script-src 'self' ${[...hashes].join(" ")}${hasEnquiryForm ? " https://challenges.cloudflare.com" : ""}`.trimEnd(),
     "style-src 'self' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
     "img-src 'self' data:",
-    "connect-src 'self'",
+    hasEnquiryForm ? "connect-src 'self' https://formspree.io https://challenges.cloudflare.com" : "connect-src 'self'",
+    ...(hasEnquiryForm ? ["frame-src https://challenges.cloudflare.com"] : []),
     "base-uri 'none'",
     hasEnquiryForm ? "form-action https://formspree.io" : "form-action 'none'",
   ].join("; ");

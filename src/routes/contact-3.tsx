@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { Eyebrow } from "@/components/site-sections";
@@ -20,7 +21,92 @@ export const Route = createFileRoute("/contact-3")({
 
 const enquiryAction = "https://formspree.io/f/mgayvjgd";
 
+const turnstileSiteKey = "0x4AAAAAAGmq4yKFgbQ93xI0";
+const turnstileUrl = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+type Turnstile = {
+  render: (container: HTMLElement, options: Record<string, unknown>) => string;
+  reset: (widgetId: string) => void;
+  remove: (widgetId: string) => void;
+};
+
 function ContactPage() {
+  const widgetContainer = useRef<HTMLDivElement>(null);
+  const widget = useRef<{ api: Turnstile; id: string } | null>(null);
+  const submitting = useRef(false);
+  const [token, setToken] = useState("");
+  const [status, setStatus] = useState<"ready" | "sending" | "sent">("ready");
+  const [error, setError] = useState("");
+
+  const sent = status === "sent";
+
+  useEffect(() => {
+    const container = widgetContainer.current;
+    if (!container || sent) return;
+
+    const script = document.createElement("script");
+    script.src = turnstileUrl;
+    script.async = true;
+    script.onerror = () => setError("The security check couldn’t load. Reload the page or message us on WhatsApp.");
+    script.onload = () => {
+      const api = (window as Window & { turnstile?: Turnstile }).turnstile;
+      if (!api) {
+        setError("The security check couldn’t load. Reload the page or message us on WhatsApp.");
+        return;
+      }
+      const id = api.render(container, {
+        sitekey: turnstileSiteKey,
+        theme: "auto",
+        size: "flexible",
+        "response-field": false,
+        callback: (value: string) => setToken(value),
+        "expired-callback": () => setToken(""),
+        "error-callback": () => {
+          setToken("");
+          setError("The security check couldn’t complete. Reload the page or message us on WhatsApp.");
+        },
+      });
+      widget.current = { api, id };
+    };
+    document.head.append(script);
+    return () => {
+      script.onload = null;
+      script.onerror = null;
+      script.remove();
+      const current = widget.current;
+      if (current) current.api.remove(current.id);
+      widget.current = null;
+    };
+  }, [sent]);
+
+  async function handleEnquiry(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!token || submitting.current) return;
+    const data = new FormData(event.currentTarget);
+    data.set("cf-turnstile-response", token);
+    submitting.current = true;
+    setStatus("sending");
+    setError("");
+    try {
+      const response = await fetch(enquiryAction, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+      });
+      const result: { ok?: boolean } = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error("Submission was not confirmed");
+      setStatus("sent");
+    } catch {
+      setError("We couldn’t confirm your enquiry. Please try again or message us on WhatsApp.");
+      setToken("");
+      const current = widget.current;
+      if (current) current.api.reset(current.id);
+      setStatus("ready");
+    } finally {
+      submitting.current = false;
+    }
+  }
+
   return (
     <>
       <section className="relative overflow-hidden border-b border-border">
@@ -58,42 +144,54 @@ function ContactPage() {
             <div className="flex items-start justify-between gap-6">
               <div><p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">Project enquiry</p><h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.04em]">What can we help you build?</h2></div>
             </div>
-            <form action={enquiryAction} method="post" className="mt-8 space-y-5">
-              <input type="hidden" name="_subject" value="Website project enquiry" />
-              <input type="text" name="_gotcha" hidden tabIndex={-1} autoComplete="off" />
-              <div className="grid gap-5 sm:grid-cols-2">
+            <div role="status" aria-live="polite">
+              {status === "sent" && (
+                <div className="mt-8 rounded-2xl border border-primary/30 bg-secondary p-6">
+                  <p className="font-display text-2xl font-semibold">Thank you!</p>
+                  <p className="mt-2 text-muted-foreground">We’ve received your enquiry and will get in touch with you soon.</p>
+                </div>
+              )}
+            </div>
+            {status !== "sent" && (
+              <form action={enquiryAction} method="post" onSubmit={handleEnquiry} className="mt-8 space-y-5">
+                <input type="hidden" name="_subject" value="Website project enquiry" />
+                <input type="text" name="_gotcha" hidden tabIndex={-1} autoComplete="off" />
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <label className="block text-sm font-semibold">
+                    Name
+                    <input className="field mt-2" name="name" autoComplete="name" required maxLength={100} />
+                  </label>
+                  <label className="block text-sm font-semibold">
+                    Email
+                    <input className="field mt-2" type="email" name="email" autoComplete="email" required maxLength={254} />
+                  </label>
+                </div>
                 <label className="block text-sm font-semibold">
-                  Name
-                  <input className="field mt-2" name="name" autoComplete="name" required maxLength={100} />
+                  Company <span className="font-normal text-muted-foreground">(optional)</span>
+                  <input className="field mt-2" name="company" autoComplete="organization" maxLength={150} />
                 </label>
                 <label className="block text-sm font-semibold">
-                  Email
-                  <input className="field mt-2" type="email" name="email" autoComplete="email" required maxLength={254} />
+                  What are you interested in?
+                  <select className="field mt-2" name="service" defaultValue="General enquiry">
+                    <option>General enquiry</option>
+                    {serviceOfferings.map((service) => <option key={service.slug}>{service.name}</option>)}
+                  </select>
                 </label>
-              </div>
-              <label className="block text-sm font-semibold">
-                Company <span className="font-normal text-muted-foreground">(optional)</span>
-                <input className="field mt-2" name="company" autoComplete="organization" maxLength={150} />
-              </label>
-              <label className="block text-sm font-semibold">
-                What are you interested in?
-                <select className="field mt-2" name="service" defaultValue="General enquiry">
-                  <option>General enquiry</option>
-                  {serviceOfferings.map((service) => <option key={service.slug}>{service.name}</option>)}
-                </select>
-              </label>
-              <label className="block text-sm font-semibold">
-                Tell us about your project
-                <textarea className="field mt-2 min-h-36 resize-y" name="message" required minLength={10} maxLength={3000} />
-              </label>
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                Formspree processes this form. You may be asked to complete a spam check.{" "}
-                <Link to="/privacy-and-terms-of-service" className="underline">Privacy policy</Link>
-              </p>
-              <button type="submit" className="inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full bg-primary px-6 py-4 text-sm font-bold text-primary-foreground">
-                Send enquiry <ArrowUpRight className="size-4" aria-hidden="true" />
-              </button>
-            </form>
+                <label className="block text-sm font-semibold">
+                  Tell us about your project
+                  <textarea className="field mt-2 min-h-36 resize-y" name="message" required minLength={10} maxLength={3000} />
+                </label>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  Formspree processes this form. Cloudflare Turnstile checks for automated submissions.{" "}
+                  <Link to="/privacy-and-terms-of-service" className="underline">Privacy policy</Link>
+                </p>
+                <div ref={widgetContainer} />
+                {error && <p role="alert" className="text-sm text-muted-foreground">{error}</p>}
+                <button type="submit" disabled={!token || status === "sending"} className="disabled:opacity-50 inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full bg-primary px-6 py-4 text-sm font-bold text-primary-foreground">
+                  {status === "sending" ? "Sending enquiry…" : "Send enquiry"} <ArrowUpRight className="size-4" aria-hidden="true" />
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </section>
