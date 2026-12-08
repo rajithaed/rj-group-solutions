@@ -3,14 +3,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Lightbulb, Rocket, Workflow } from "lucide-react";
 import { TechVisual } from "@/components/tech-visual";
 import { CallToAction, Eyebrow, ServiceCard } from "@/components/site-sections";
+import { company } from "@/lib/company";
 import { coreServicesDescription, serviceOfferings } from "@/lib/service-offerings";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AI, Cloud & Digital Product Development | R & J Group" },
+      { title: company.shortName },
       { name: "description", content: coreServicesDescription },
-      { property: "og:title", content: "AI, Cloud & Digital Product Development | R & J Group" },
+      { property: "og:title", content: company.shortName },
       { property: "og:description", content: coreServicesDescription },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
