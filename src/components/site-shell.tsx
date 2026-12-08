@@ -118,9 +118,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <div className="mt-auto">
               <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase">Let’s build what’s next</p>
               <a href={`mailto:${company.email}`} className="mt-3 block break-all text-lg font-semibold text-primary">{company.email}</a>
-              <div className="mt-6 flex flex-wrap gap-4 text-sm text-muted-foreground">
-                {company.socials.map((social) => <a key={social.name} href={social.href} target="_blank" rel="noreferrer" className="hover:text-primary">{social.name}</a>)}
-              </div>
             </div>
           </div>
         </div>
@@ -150,9 +147,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <a href={`mailto:${company.email}`} className="block break-all text-muted-foreground hover:text-primary">{company.email}</a>
                 <a href={company.phoneHref} className="block text-muted-foreground hover:text-primary">{company.phoneDisplay}</a>
                 <p className="text-muted-foreground">{company.location}</p>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
-                {company.socials.map((social) => <a key={social.name} href={social.href} target="_blank" rel="noreferrer" className="text-xs font-semibold text-muted-foreground hover:text-primary">{social.name}</a>)}
               </div>
             </div>
           </div>

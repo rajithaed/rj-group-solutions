@@ -74,12 +74,6 @@ function ContactPage() {
                 <span><span className="block text-xs text-muted-foreground">Based in</span><span className="mt-1 block text-sm font-semibold">{company.location}</span></span>
               </div>
             </div>
-            <div className="mt-10" data-reveal>
-              <p className="text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase">Follow R & J Group</p>
-              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                {company.socials.map((social) => <a key={social.name} href={social.href} target="_blank" rel="noreferrer" className="text-sm font-semibold text-muted-foreground hover:text-primary">{social.name}</a>)}
-              </div>
-            </div>
           </div>
 
           <div className="rounded-3xl border border-border bg-card p-6 sm:p-9" data-reveal>
