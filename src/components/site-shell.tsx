@@ -123,7 +123,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             </nav>
             <div className="mt-auto">
               <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase">Let’s build what’s next</p>
-              <a href={`mailto:${company.email}`} className="mt-3 block break-all text-lg font-semibold text-primary">{company.email}</a>
+              <a href={company.whatsapp} className="mt-3 inline-flex min-h-11 items-center text-lg font-semibold text-primary">Message us on WhatsApp</a>
             </div>
           </div>
         </div>
@@ -150,8 +150,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <div>
               <h2 className="text-xs font-bold tracking-[0.2em] text-muted-foreground uppercase">Connect</h2>
               <div className="mt-6 space-y-3 text-sm">
-                <a href={`mailto:${company.email}`} className="block break-all text-muted-foreground hover:text-primary">{company.email}</a>
-                <a href={company.phoneHref} className="block text-muted-foreground hover:text-primary">{company.phoneDisplay}</a>
+                <a href={company.whatsapp} className="block text-muted-foreground hover:text-primary">WhatsApp</a>
                 <p className="text-muted-foreground">{company.location}</p>
               </div>
             </div>

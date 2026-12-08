@@ -1,6 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Eyebrow } from "@/components/site-sections";
-import { company } from "@/lib/company";
 
 export const Route = createFileRoute("/privacy-and-terms-of-service")({
   head: () => ({
@@ -43,7 +42,7 @@ function LegalSection({ section }: { section: (typeof privacySections)[number] }
       <h3 className="font-display text-2xl font-semibold tracking-[-0.035em]">{section.title}</h3>
       {section.paragraphs.map((paragraph) => <p key={paragraph} className="mt-4 leading-relaxed text-muted-foreground">{paragraph}</p>)}
       {section.list && <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-foreground">{section.list.map((item) => <li key={item} className="pl-1 leading-relaxed">{item}</li>)}</ul>}
-      {section.title === "6. Your Rights" && <p className="mt-4 leading-relaxed text-muted-foreground">To exercise these rights, contact us at <a className="text-primary" href={`mailto:${company.email}`}>{company.email}</a>.</p>}
+      {section.title === "6. Your Rights" && <p className="mt-4 leading-relaxed text-muted-foreground">To exercise these rights, get in touch through <Link className="text-primary" to="/contact-3">our contact page</Link>.</p>}
     </section>
   );
 }
@@ -64,7 +63,7 @@ function LegalPage() {
           <nav className="mt-5 flex flex-col items-start gap-3 text-sm" aria-label="Legal page sections">
             <a href="#privacy" className="text-foreground hover:text-primary">Privacy Policy</a>
             <a href="#terms" className="text-muted-foreground hover:text-primary">Terms of Service</a>
-            <a href={`mailto:${company.email}`} className="text-muted-foreground hover:text-primary">Privacy questions</a>
+            <Link to="/contact-3" className="text-muted-foreground hover:text-primary">Privacy questions</Link>
           </nav>
         </aside>
         <div className="max-w-3xl">

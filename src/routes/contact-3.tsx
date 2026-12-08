@@ -1,9 +1,7 @@
-import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Check, Mail, MapPin, Phone, Send } from "lucide-react";
+import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { Eyebrow } from "@/components/site-sections";
 import { company } from "@/lib/company";
-import { buildEnquiryUrl } from "@/lib/enquiry";
 import { coreServicesDescription, serviceOfferings } from "@/lib/service-offerings";
 
 export const Route = createFileRoute("/contact-3")({
@@ -21,23 +19,6 @@ export const Route = createFileRoute("/contact-3")({
 });
 
 function ContactPage() {
-  const [prepared, setPrepared] = useState(false);
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const value = (key: string) => String(form.get(key) ?? "").trim();
-    const url = buildEnquiryUrl({
-      name: value("name"),
-      email: value("email"),
-      companyName: value("company"),
-      service: value("service"),
-      message: value("message"),
-    });
-    setPrepared(true);
-    window.location.href = url;
-  }
-
   return (
     <>
       <section className="relative overflow-hidden border-b border-border">
@@ -56,17 +37,12 @@ function ContactPage() {
             <div data-reveal>
               <Eyebrow>Direct contact</Eyebrow>
               <h2 className="mt-6 font-display text-4xl font-semibold tracking-[-0.05em]">Talk to a real person.</h2>
-              <p className="mt-5 leading-relaxed text-muted-foreground">Prefer email or a call? Use the details below. You’ll reach the people behind the work.</p>
+              <p className="mt-5 leading-relaxed text-muted-foreground">Send us a WhatsApp message and tell us what you are working on.</p>
             </div>
             <div className="mt-10 space-y-4" data-reveal>
-              <a href={`mailto:${company.email}`} className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary"><Mail className="size-5" /></span>
-                <span className="min-w-0"><span className="block text-xs text-muted-foreground">Email us</span><span className="mt-1 block break-all text-sm font-semibold">{company.email}</span></span>
-                <ArrowUpRight className="ml-auto size-4 shrink-0 text-primary" />
-              </a>
-              <a href={company.phoneHref} className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary"><Phone className="size-5" /></span>
-                <span><span className="block text-xs text-muted-foreground">Call us</span><span className="mt-1 block text-sm font-semibold">{company.phoneDisplay}</span></span>
+              <a href={company.whatsapp} className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary"><MessageCircle className="size-5" /></span>
+                <span className="text-sm font-semibold">Message us on WhatsApp</span>
                 <ArrowUpRight className="ml-auto size-4 shrink-0 text-primary" />
               </a>
               <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5">
@@ -79,32 +55,9 @@ function ContactPage() {
           <div className="rounded-3xl border border-border bg-card p-6 sm:p-9" data-reveal>
             <div className="flex items-start justify-between gap-6">
               <div><p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">Project enquiry</p><h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.04em]">What can we help you build?</h2></div>
-              <span className="hidden size-12 items-center justify-center rounded-full bg-primary text-primary-foreground sm:flex"><Send className="size-5" /></span>
             </div>
-            <form className="mt-9 space-y-5" onSubmit={handleSubmit}>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <label className="block text-sm font-semibold">Name<input className="field mt-2" type="text" name="name" autoComplete="name" placeholder="Your name" required maxLength={100} /></label>
-                <label className="block text-sm font-semibold">Work email<input className="field mt-2" type="email" name="email" autoComplete="email" placeholder="you@company.com" required maxLength={250} /></label>
-              </div>
-              <label className="block text-sm font-semibold">Company <span className="font-normal text-muted-foreground">(optional)</span><input className="field mt-2" type="text" name="company" autoComplete="organization" placeholder="Your organisation" maxLength={150} /></label>
-              <label className="block text-sm font-semibold">What are you interested in?
-                <select className="field mt-2" name="service" defaultValue="General enquiry" required>
-                  <option>General enquiry</option>
-                  {serviceOfferings.map((service) => <option key={service.slug}>{service.name}</option>)}
-                </select>
-              </label>
-              <label className="block text-sm font-semibold">Tell us about the challenge<textarea className="field mt-2 min-h-36 resize-y" name="message" placeholder="A little about your goal, current situation, and what you’d like to change…" required minLength={10} maxLength={3000} /></label>
-              <button type="submit" className="inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-foreground transition-transform duration-300 hover:scale-[1.02]">
-                Prepare my email <ArrowUpRight className="size-4" />
-              </button>
-              <p className="text-xs leading-relaxed text-muted-foreground">This opens your email app with your enquiry filled in. Nothing is sent until you review and send it yourself.</p>
-              {prepared && (
-                <div role="status" className="flex items-start gap-3 rounded-2xl border border-primary/30 bg-primary/10 p-4 text-sm">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                  <p className="text-muted-foreground">Your email app should now be open with the message ready. If it didn’t open, email <a href={`mailto:${company.email}`} className="font-semibold text-primary">{company.email}</a>.</p>
-                </div>
-              )}
-            </form>
+            <p className="mt-6 leading-relaxed text-muted-foreground">Tell us what you want to deliver, what is getting in the way, and when you would like to get started.</p>
+            <a href={company.whatsapp} className="mt-8 inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full bg-primary px-6 py-4 text-sm font-bold text-primary-foreground sm:w-auto">Start a chat on WhatsApp <ArrowUpRight className="size-4" aria-hidden="true" /></a>
           </div>
         </div>
       </section>

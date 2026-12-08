@@ -2,7 +2,6 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ServiceIcon } from "./service-icon";
-import { company } from "@/lib/company";
 import type { ServiceOffering, ServiceSlug } from "@/lib/service-offerings";
 
 export function Eyebrow({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
@@ -57,7 +56,6 @@ export function CallToAction({ title = "Ready to build what’s next?", text = "
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
-        <a href={`mailto:${company.email}`} className="relative z-10 mt-12 inline-block border-b border-primary-foreground/30 pb-1 text-sm font-semibold">{company.email}</a>
       </div>
     </section>
   );
